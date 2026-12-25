@@ -1,0 +1,5 @@
+name: icons-for-md-dev
+reference: dev
+compose_files:
+  - compose.base.yaml
+  - compose.dev.yaml
