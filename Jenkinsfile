@@ -12,22 +12,22 @@ pipeline {
     }
     options { buildDiscarder(logRotator(numToKeepStr: '10')) } // keeping only n builds
     stages {
-        stage('Build DEV for Nexus') {
-            environment {
-                NEXUS_CREDS = credentials('nexus-creds')
-                NEXUS_REPO = "homelab.lan:8082"
-            }
-            when {
-                branch "dev"
-            }
-            steps {
-                echo "Building DEV Docker image for Nexus ..."
-                sh "docker build -t $NEXUS_REPO/$IMAGE_NAME:$IMAGE_TAG_DEV ."
-                // Next line in single quotes for security
-                sh 'echo $NEXUS_CREDS_PSW | docker login -u $NEXUS_CREDS_USR --password-stdin $NEXUS_REPO'
-                sh "docker push $NEXUS_REPO/$IMAGE_NAME:$IMAGE_TAG_DEV"
-            }
-        }
+        // stage('Build DEV for Nexus') {
+        //     environment {
+        //         NEXUS_CREDS = credentials('nexus-creds')
+        //         NEXUS_REPO = "homelab.lan:8082"
+        //     }
+        //     when {
+        //         branch "dev"
+        //     }
+        //     steps {
+        //         echo "Building DEV Docker image for Nexus ..."
+        //         sh "docker build -t $NEXUS_REPO/$IMAGE_NAME:$IMAGE_TAG_DEV ."
+        //         // Next line in single quotes for security
+        //         sh 'echo $NEXUS_CREDS_PSW | docker login -u $NEXUS_CREDS_USR --password-stdin $NEXUS_REPO'
+        //         sh "docker push $NEXUS_REPO/$IMAGE_NAME:$IMAGE_TAG_DEV"
+        //     }
+        // }
         stage('Build DEV for GHCR') {
             environment {
                 GHCR_CREDS = credentials('ghcr-creds')
