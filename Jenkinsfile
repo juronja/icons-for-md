@@ -1,5 +1,3 @@
-//def xgs
-
 pipeline {
     agent any
     environment {
@@ -30,21 +28,22 @@ pipeline {
                 sh "docker push $NEXUS_REPO/$IMAGE_NAME:$IMAGE_TAG_DEV"
             }
         }
-        // stage('Build DEV for ECR') {
-        //     environment {
-        //         ECR_CREDS = credentials('ecr-creds')
-        //     }
-        //     when {
-        //         branch "dev"
-        //     }
-        //     steps {
-        //         echo "Building DEV Docker image for ECR ..."
-        //         sh "docker build -t $ECR_REPO/$IMAGE_NAME:$IMAGE_TAG_DEV ."
-        //         // Next line in single quotes for security
-        //         sh 'echo $ECR_CREDS_PSW | docker login -u $ECR_CREDS_USR --password-stdin $ECR_REPO'
-        //         sh "docker push $ECR_REPO/$IMAGE_NAME:$IMAGE_TAG_DEV"
-        //     }
-        // }
+        stage('Build DEV for GHCR') {
+            environment {
+                GHCR_CREDS = credentials('ghcr-creds')
+                GHCR_REPO = "ghcr.io/juronja"
+            }
+            when {
+                branch "dev"
+            }
+            steps {
+                echo "Building DEV Docker image for GHCR ..."
+                sh "docker build -t $GHCR_REPO/$IMAGE_NAME:$IMAGE_TAG_DEV ."
+                // Next line in single quotes for security
+                sh 'echo $GHCR_CREDS_PSW | docker login -u $GHCR_CREDS_USR --password-stdin $GHCR_REPO'
+                sh "docker push $GHCR_REPO/$IMAGE_NAME:$IMAGE_TAG_DEV"
+            }
+        }
         stage('Deploy DEV on HOMELAB (Host)') {
             when {
                 branch "dev" 
