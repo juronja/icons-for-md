@@ -45,16 +45,6 @@ pipeline {
         //         sh "docker push $ECR_REPO/$IMAGE_NAME:$IMAGE_TAG_DEV"
         //     }
         // }
-        // stage('Unit tests') {
-        //     when {
-        //         branch "main" 
-        //     }
-        //     steps {
-        //         script {
-        //             echo "Unit testing $PROJECT_NAME ..."
-        //         }
-        //     }
-        // }
         stage('Deploy DEV on HOMELAB (Host)') {
             when {
                 branch "dev" 
