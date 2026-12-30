@@ -8,6 +8,6 @@ services:
     extends:
       file: compose.base.yaml
       service: app
-    image: ghcr.io/juronja/icons-for-md:dev-latest
+    image: ghcr.io/homelabtales/icons-for-md:dev-latest
     ports:
       - 8402:3000 # These ports are in format <host-port>:<container-port>
