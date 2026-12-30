@@ -8,7 +8,6 @@ pipeline {
         IP_ANSIBLE = credentials('ip-ansible')
         // Repositories
         DOCKERH_REPO = "juronja"
-        // ECR_REPO = "233207430299.dkr.ecr.eu-central-1.amazonaws.com"
     }
     options { buildDiscarder(logRotator(numToKeepStr: '10')) } // keeping only n builds
     stages {
@@ -31,7 +30,7 @@ pipeline {
         stage('Build DEV for GHCR') {
             environment {
                 GHCR_CREDS = credentials('ghcr-creds')
-                GHCR_REPO = "ghcr.io/juronja"
+                GHCR_REPO = "ghcr.io/homelabtales"
             }
             when {
                 branch "dev"
